@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeViz — Code to Visualization</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     REGISTRATION PAGE
+════════════════════════════════════════ -->
+<div id="register-page" class="page auth-page active">
+  <div class="auth-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text">CodeViz</div>
+    </div>
+    <div class="auth-title">Create account</div>
+    <div class="auth-subtitle">// visualize your algorithms</div>
+
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" id="reg-name" type="text" placeholder="Alan Turing" autocomplete="name"/>
+      <div class="error-msg" id="reg-name-err">Please enter your name.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="reg-email" type="email" placeholder="alan@example.com" autocomplete="email"/>
+      <div class="error-msg" id="reg-email-err">Please enter a valid email.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="reg-pass" type="password" placeholder="••••••••" autocomplete="new-password"/>
+      <div class="error-msg" id="reg-pass-err">Password must be at least 6 characters.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Confirm Password</label>
+      <input class="form-input" id="reg-confirm" type="password" placeholder="••••••••" autocomplete="new-password"/>
+      <div class="error-msg" id="reg-confirm-err">Passwords do not match.</div>
+    </div>
+
+    <button class="btn-primary" onclick="handleRegister()">Create Account →</button>
+    <div class="demo-hint">No backend — data stored locally in browser</div>
+
+    <div class="auth-switch">
+      Already have an account? <a href="#" onclick="showPage('login-page')">Sign in</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     LOGIN PAGE
+════════════════════════════════════════ -->
+<div id="login-page" class="page auth-page">
+  <div class="auth-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="auth-card">
+    <div class="auth-logo">
+      <div class="logo-icon">⚡</div>
+      <div class="logo-text">CodeViz</div>
+    </div>
+    <div class="auth-title">Welcome back</div>
+    <div class="auth-subtitle">// step through your code</div>
+
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="login-email" type="email" placeholder="alan@example.com" autocomplete="email"/>
+      <div class="error-msg" id="login-email-err">Please enter your email.</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="login-pass" type="password" placeholder="••••••••" autocomplete="current-password"/>
+      <div class="error-msg" id="login-pass-err">Invalid credentials.</div>
+    </div>
+
+    <button class="btn-primary" onclick="handleLogin()">Sign In →</button>
+    <div class="demo-hint">Demo: register an account above then sign in here</div>
+
+    <div class="auth-divider">or</div>
+    <div class="auth-switch">
+      No account yet? <a href="#" onclick="showPage('register-page')">Register</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     APP PAGE
+════════════════════════════════════════ -->
+<div id="app-page" class="page" style="flex-direction:column;">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">⚡</div>
+      <div class="nav-logo-text">CodeViz</div>
+    </div>
+    <div class="nav-tabs">
+      <div class="nav-tab active" data-tab="visualizer" onclick="switchTab('visualizer',this)">Visualizer</div>
+      <div class="nav-tab" data-tab="history" onclick="switchTab('history',this)">History</div>
+      <div class="nav-tab" data-tab="info" onclick="switchTab('info',this)">Info</div>
+    </div>
+    <div class="nav-right">
+      <div class="nav-user">
+        <div class="nav-avatar" id="nav-avatar">A</div>
+        <span id="nav-username">User</span>
+      </div>
+      <button class="btn-logout" onclick="handleLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ── VISUALIZER TAB ── -->
+  <div class="app-body active" id="tab-visualizer">
+
+    <!-- Left panel: controls -->
+    <div class="panel-editor">
+
+      <!-- Algorithm selector -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Algorithm</span>
+          <span style="font-size:11px;color:var(--muted);font-family:var(--font-mono)" id="algo-tag">bubble_sort</span>
+        </div>
+        <div class="algo-grid">
+          <button class="algo-btn active" onclick="selectAlgo('bubble','Bubble Sort','O(n²)','O(1)',this)">
+            <span>Bubble Sort</span><span>Sorting</span>
+          </button>
+          <button class="algo-btn" onclick="selectAlgo('selection','Selection Sort','O(n²)','O(1)',this)">
+            <span>Selection Sort</span><span>Sorting</span>
+          </button>
+          <button class="algo-btn" onclick="selectAlgo('insertion','Insertion Sort','O(n²)','O(1)',this)">
+            <span>Insertion Sort</span><span>Sorting</span>
+          </button>
+          <button class="algo-btn" onclick="selectAlgo('merge','Merge Sort','O(n log n)','O(n)',this)">
+            <span>Merge Sort</span><span>Sorting</span>
+          </button>
+          <button class="algo-btn" onclick="selectAlgo('quick','Quick Sort','O(n log n)','O(log n)',this)">
+            <span>Quick Sort</span><span>Sorting</span>
+          </button>
+          <button class="algo-btn" onclick="selectAlgo('bsearch','Binary Search','O(log n)','O(1)',this)">
+            <span>Binary Search</span><span>Search</span>
+          </button>
+          <button class="algo-btn" onclick="selectAlgo('bst','BST Insert','O(log n)','O(n)',this)">
+            <span>BST Insert</span><span>Tree</span>
+          </button>
+          <button class="algo-btn" onclick="selectAlgo('stack','Stack Ops','O(1)','O(n)',this)">
+            <span>Stack / Queue</span><span>Structure</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Array input -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Input Data</span></div>
+        <div class="array-input-row">
+          <input class="array-input" id="array-input" value="38, 27, 43, 3, 9, 82, 10" placeholder="e.g. 38, 27, 43, 3, 9"/>
+          <button class="btn-random" onclick="randomArray()">🎲 Random</button>
+        </div>
+        <div class="code-actions">
+          <button class="btn-run" onclick="runVisualization()">▶ Visualize</button>
+          <button class="btn-clear" onclick="clearViz()">✕ Clear</button>
+        </div>
+      </div>
+
+      <!-- Playback -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Playback</span></div>
+        <div class="controls-card">
+          <div class="controls-row">
+            <button class="ctrl-btn" title="Restart"       onclick="restartViz()">⏮</button>
+            <button class="ctrl-btn" title="Step back"     onclick="stepBack()">◀</button>
+            <button class="ctrl-btn play-pause" id="play-btn" title="Play/Pause" onclick="togglePlay()">▶</button>
+            <button class="ctrl-btn" title="Step forward"  onclick="stepForward()">▶</button>
+            <button class="ctrl-btn" title="Jump to end"   onclick="jumpEnd()">⏭</button>
+            <div class="step-counter">Step <span id="step-cur">0</span> / <span id="step-total">0</span></div>
+          </div>
+          <div class="speed-row">
+            <span>Speed</span>
+            <input class="speed-slider" type="range" id="speed-slider" min="1" max="10" value="5" oninput="updateSpeed(this.value)"/>
+            <span id="speed-label">5x</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complexity -->
+      <div class="card">
+        <div class="card-header"><span class="card-title">Complexity</span></div>
+        <div class="complexity-grid">
+          <div class="complexity-item">
+            <div class="complexity-label">Time (avg)</div>
+            <div class="complexity-value bad" id="c-time">O(n²)</div>
+          </div>
+          <div class="complexity-item">
+            <div class="complexity-label">Space</div>
+            <div class="complexity-value good" id="c-space">O(1)</div>
+          </div>
+          <div class="complexity-item">
+            <div class="complexity-label">Best Case</div>
+            <div class="complexity-value ok" id="c-best">O(n)</div>
+          </div>
+          <div class="complexity-item">
+            <div class="complexity-label">Worst Case</div>
+            <div class="complexity-value bad" id="c-worst">O(n²)</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /panel-editor -->
+
+    <!-- Right panel: visualization -->
+    <div class="panel-viz">
+      <div class="card" style="flex:1;display:flex;flex-direction:column;">
+        <div class="card-header">
+          <span class="card-title" id="viz-title">Bubble Sort — Visualization</span>
+          <span style="display:flex;gap:6px;">
+            <span style="width:10px;height:10px;border-radius:50%;background:#f87171;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#fbbf24;display:inline-block;"></span>
+            <span style="width:10px;height:10px;border-radius:50%;background:#4ade80;display:inline-block;"></span>
+          </span>
+        </div>
+        <div class="viz-canvas-wrap">
+          <div class="viz-placeholder" id="viz-placeholder">
+            <div class="ph-icon">🧩</div>
+            <div>Select an algorithm &amp; click <strong>Visualize</strong></div>
+          </div>
+          <svg id="viz-canvas"></svg>
+        </div>
+        <div class="step-desc">
+          <span class="step-badge" id="step-badge">READY</span>
+          <span class="step-desc-text" id="step-text">Choose an algorithm and press Visualize to begin.</span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="card" style="padding:14px 16px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-family:var(--font-mono);margin-bottom:8px;">
+          <span id="prog-label">Progress</span>
+          <span id="prog-pct">0%</span>
+        </div>
+        <div style="height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;">
+          <div id="prog-bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 0.3s;"></div>
+        </div>
+      </div>
+    </div><!-- /panel-viz -->
+
+  </div><!-- /tab-visualizer -->
+
+  <!-- ── HISTORY TAB ── -->
+  <div class="app-body" id="tab-history" style="flex-direction:column;gap:0;">
+    <div style="padding:24px 28px 12px;font-size:24px;font-weight:800;letter-spacing:-0.5px;">Run History</div>
+    <div style="padding:0 28px;color:var(--muted);font-size:13px;font-family:var(--font-mono);margin-bottom:16px;">// Your recent visualizations</div>
+    <div style="padding:0 28px;">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Recent Runs</span></div>
+        <div class="history-list" id="history-list">
+          <div style="padding:20px;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:13px;">
+            No runs yet. Run a visualization first!
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INFO TAB ── -->
+  <div class="app-body" id="tab-info" style="flex-direction:column;gap:0;">
+    <div style="padding:24px 28px 12px;font-size:24px;font-weight:800;letter-spacing:-0.5px;">Algorithm Info</div>
+    <div style="padding:0 28px;color:var(--muted);font-size:13px;font-family:var(--font-mono);margin-bottom:16px;">
+      // <span id="info-algo-name">Bubble Sort</span>
+    </div>
+    <div style="padding:0 28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Description</span></div>
+        <div class="info-content" id="info-desc"></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Complexity Reference</span></div>
+        <div style="padding:14px;">
+          <table class="info-table" id="info-table"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app-page -->
+
+<!-- Toast notification -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">✓</span>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
